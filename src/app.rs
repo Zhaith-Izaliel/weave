@@ -1,6 +1,6 @@
 use crate::mergers::{KdlMergeStrategy, MergeStrategy};
+use clap::{Args, Parser, Subcommand, ValueEnum};
 use std::path::PathBuf;
-use clap::{Parser, Subcommand, Args, ValueEnum};
 
 #[derive(Parser)]
 #[command(version, about, long_about = None)]
@@ -54,7 +54,7 @@ pub struct KdlArgs {
     #[arg(short, long, value_enum, default_value_t = KdlMergeStrategy::Keep)]
     pub strategy: KdlMergeStrategy,
 
-    /// Define the KDL version
+    /// The KDL specification version to use.
     #[arg(short = 'k', long = "kdl-version", value_enum, default_value_t = KdlVersion::V2)]
     pub kdl_version: KdlVersion,
 }
@@ -62,6 +62,5 @@ pub struct KdlArgs {
 #[derive(Copy, Clone, PartialEq, Eq, PartialOrd, Ord, ValueEnum)]
 pub enum KdlVersion {
     V1,
-    V2
+    V2,
 }
-
