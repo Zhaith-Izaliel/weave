@@ -1,8 +1,9 @@
 mod app;
 mod mergers;
 
-use anyhow::{anyhow, Result};
+use anyhow::{anyhow, Context, Result};
 use clap::Parser;
+use mergers::json::JsonMerger;
 
 use crate::app::{App, Commands};
 use crate::mergers::{kdl::KdlMerger, toml::TomlMerger, Merger};
@@ -33,6 +34,21 @@ fn main() -> Result<()> {
                 merger.write(doc, out)?;
             } else {
                 println!("{}", doc);
+            }
+            Ok(())
+        }
+        Commands::Json(json_args) => {
+            let merger = JsonMerger::new(json_args.strategy);
+            let left = merger.read(json_args.left)?;
+            let right = merger.read(json_args.right)?;
+
+            let doc = merger.merge(&left, &right);
+            if let Some(out) = json_args.out {
+                merger.write(doc, out)?;
+            } else {
+                let parsed_doc = serde_json::to_string(&doc)
+                    .context("Failed to parse the serialized values from `doc`")?;
+                println!("{}", parsed_doc);
             }
             Ok(())
         }
