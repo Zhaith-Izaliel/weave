@@ -1,4 +1,5 @@
 pub mod kdl;
+pub mod toml;
 
 use anyhow::Result;
 use clap::ValueEnum;

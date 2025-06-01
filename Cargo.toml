@@ -9,3 +9,4 @@ edition = "2021"
 kdl = { version = "6.3.4", features = ["v1"] }
 clap = { version = "4.5.38", features = ["derive"] }
 anyhow = "1.0.98"
+toml = "0.8.22"
