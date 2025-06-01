@@ -57,10 +57,21 @@ pub struct KdlArgs {
     /// The KDL specification version to use.
     #[arg(short = 'k', long = "kdl-version", value_enum, default_value_t = KdlVersion::V2)]
     pub kdl_version: KdlVersion,
+
+    /// Whether to format the file after merging, or keeping the formatting of the <LEFT> file.
+    #[arg(short, long, value_enum, default_value_t = KdlFormatOption::No)]
+    pub format: KdlFormatOption,
 }
 
 #[derive(Copy, Clone, PartialEq, Eq, PartialOrd, Ord, ValueEnum)]
 pub enum KdlVersion {
     V1,
     V2,
+}
+
+#[derive(Copy, Clone, PartialEq, Eq, PartialOrd, Ord, ValueEnum)]
+pub enum KdlFormatOption {
+    No,
+    Yes,
+    RemoveComments,
 }

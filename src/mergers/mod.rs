@@ -24,8 +24,8 @@ pub enum MergeStrategy {
 pub enum KdlMergeStrategy {
     /// Duplicate values are kept and added to the document.
     Keep,
-    /// Duplicate values in the left file will **not** be overridden by the values in the right file.
+    /// Duplicate values in the left file will **not** be overridden by the values in the right file and duplicate sections will be joined.
     Ours,
-    /// Duplicate values in the left file will be overridden by the values in right file.
+    /// Duplicate values in the left file will be overridden by the values in right file and duplicate sections will be joined.
     Theirs,
 }

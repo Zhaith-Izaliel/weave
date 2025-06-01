@@ -1,6 +1,6 @@
 {
   inputs = {
-    nixpkgs.url = "github:nixos/nixpkgs/nixos-24.11";
+    nixpkgs.url = "github:nixos/nixpkgs/nixos-25.05";
   };
 
   outputs = inputs @ {flake-parts, ...}: let
@@ -26,13 +26,6 @@
 
         packages = {
           default = pkgs.callPackage ./nix {inherit version name;};
-        };
-      };
-
-      flake = {
-        templates.default = {
-          description = "A Rust bootstraper for any small rust projects.";
-          path = ./.;
         };
       };
     });
