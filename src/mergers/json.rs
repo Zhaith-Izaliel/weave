@@ -3,6 +3,7 @@ use anyhow::{Context, Result};
 use serde_json::{Map, Value};
 use std::fs;
 use std::path::PathBuf;
+
 pub struct JsonMerger {
     strategy: MergeStrategy,
 }

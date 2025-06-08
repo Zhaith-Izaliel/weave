@@ -1,6 +1,7 @@
 pub mod json;
 pub mod kdl;
 pub mod toml;
+pub mod yaml;
 
 use anyhow::Result;
 use clap::ValueEnum;

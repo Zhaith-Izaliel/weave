@@ -1,12 +1,12 @@
 mod app;
 mod mergers;
 
-use anyhow::{anyhow, Context, Result};
-use clap::Parser;
-use mergers::json::JsonMerger;
-
 use crate::app::{App, Commands};
-use crate::mergers::{kdl::KdlMerger, toml::TomlMerger, Merger};
+use crate::mergers::{
+    json::JsonMerger, kdl::KdlMerger, toml::TomlMerger, yaml::YamlMerger, Merger,
+};
+use anyhow::{Context, Result};
+use clap::Parser;
 
 fn main() -> Result<()> {
     let args = App::parse();
@@ -37,6 +37,21 @@ fn main() -> Result<()> {
             }
             Ok(())
         }
+        Commands::Yaml(yaml_args) => {
+            let merger = YamlMerger::new(yaml_args.strategy);
+            let left = merger.read(yaml_args.left)?;
+            let right = merger.read(yaml_args.right)?;
+
+            let doc = merger.merge(&left, &right);
+            if let Some(out) = yaml_args.out {
+                merger.write(doc, out)?;
+            } else {
+                let parsed_doc = serde_yml::to_string(&doc)
+                    .context("Failed to parse the serialized values from `doc`")?;
+                println!("{}", parsed_doc);
+            }
+            Ok(())
+        }
         Commands::Json(json_args) => {
             let merger = JsonMerger::new(json_args.strategy);
             let left = merger.read(json_args.left)?;
@@ -52,6 +67,5 @@ fn main() -> Result<()> {
             }
             Ok(())
         }
-        _ => Err(anyhow!("Not implemented.")),
     }
 }
