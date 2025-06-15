@@ -21,6 +21,21 @@ pub enum Commands {
     Yaml(DocArgs),
     /// Merge TOML files together
     Toml(DocArgs),
+    /// Weave two files together of different data format, outputting a new file in a specific format. Currently works with TOML, JSON and YAML.
+    Weave(WeaveArgs),
+}
+
+#[derive(Args)]
+pub struct WeaveArgs {
+    /// The file to weave values into
+    pub left: PathBuf,
+    /// The file to weave values from
+    pub right: PathBuf,
+    /// The out file. If omitted, it will write the result to stdout
+    pub out: Option<PathBuf>,
+    /// The merge strategy to use.
+    #[arg(short, long, value_enum, default_value_t = MergeStrategy::Ours)]
+    pub strategy: MergeStrategy,
 }
 
 #[derive(Args)]

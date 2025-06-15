@@ -1,11 +1,12 @@
 mod app;
 mod mergers;
+mod weave;
 
 use crate::app::{App, Commands};
 use crate::mergers::{
     json::JsonMerger, kdl::KdlMerger, toml::TomlMerger, yaml::YamlMerger, Merger,
 };
-use anyhow::{Context, Result};
+use anyhow::{anyhow, Context, Result};
 use clap::Parser;
 
 fn main() -> Result<()> {
@@ -67,5 +68,6 @@ fn main() -> Result<()> {
             }
             Ok(())
         }
+        Commands::Weave(_weave_args) => Err(anyhow!("Not implemented!")),
     }
 }
